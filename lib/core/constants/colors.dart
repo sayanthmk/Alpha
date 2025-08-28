@@ -1,0 +1,8 @@
+import 'package:flutter/material.dart';
+
+class AppColors {
+  static Color secondary = Colors.white;
+  static Color textColor = Color(0xFF1C1F34);
+  static Color hintText = Color(0xFF6C757D);
+  static Color buttonColor = Color(0xFF23334A);
+}
