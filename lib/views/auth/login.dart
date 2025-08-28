@@ -10,78 +10,6 @@ import 'package:provider/provider.dart';
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
-  // void _showSnackBar(
-  //   BuildContext context,
-  //   String message, {
-  //   bool isError = false,
-  // }) {
-  //   ScaffoldMessenger.of(context).showSnackBar(
-  //     SnackBar(
-  //       content: Text(message),
-  //       backgroundColor: isError ? Colors.red : AppColors.buttonColor,
-  //       behavior: SnackBarBehavior.floating,
-  //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-  //     ),
-  //   );
-  // }
-
-  // Future<void> _handleLogin(BuildContext context) async {
-  //   final loginProvider = Provider.of<LoginProvider>(context, listen: false);
-  //   final authProvider = Provider.of<UserAuthProvider>(context, listen: false);
-
-  //   if (loginProvider.usernameController.text.isEmpty ||
-  //       loginProvider.passwordController.text.isEmpty) {
-  //     _showSnackBar(
-  //       context,
-  //       'Please enter username and password',
-  //       isError: true,
-  //     );
-  //     return;
-  //   }
-
-  //   loginProvider.setLoading(true);
-
-  //   try {
-  //     await authProvider.login(
-  //       loginProvider.usernameController.text,
-  //       loginProvider.passwordController.text,
-  //     );
-  //     _showSnackBar(context, 'Login successful!');
-  //   } catch (e) {
-  //     _showSnackBar(context, 'Login failed: $e', isError: true);
-  //   } finally {
-  //     loginProvider.setLoading(false);
-  //   }
-  // }
-  // Future<void> _handleLogin(BuildContext context) async {
-  //   final loginProvider = Provider.of<LoginProvider>(context, listen: false);
-  //   final authProvider = Provider.of<UserAuthProvider>(context, listen: false);
-
-  //   if (loginProvider.usernameController.text.isEmpty ||
-  //       loginProvider.passwordController.text.isEmpty) {
-  //     CustomSnackBar.show(
-  //       context,
-  //       message: 'Please enter username and password',
-  //       isError: true,
-  //     );
-  //     return;
-  //   }
-
-  //   loginProvider.setLoading(true);
-
-  //   try {
-  //     await authProvider.login(
-  //       loginProvider.usernameController.text,
-  //       loginProvider.passwordController.text,
-  //     );
-  //     CustomSnackBar.show(context, message: 'Login successful!');
-  //   } catch (e) {
-  //     CustomSnackBar.show(context, message: 'Login failed: $e', isError: true);
-  //   } finally {
-  //     loginProvider.setLoading(false);
-  //   }
-  // }
-
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
@@ -113,7 +41,6 @@ class LoginScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          // App Logo or Title
                           Text(
                             'Welcome Back',
                             style: TextStyle(
@@ -212,20 +139,12 @@ class LoginScreen extends StatelessWidget {
                               }
                             },
                             isLoading: loginProvider.isLoading,
-                            icon: Icon(
-                              Icons.login,
-                              size: 20,
-                              color: AppColors.secondary,
-                            ),
                           ),
 
                           const SizedBox(height: 24),
 
-                          // Forgot Password
                           TextButton(
-                            onPressed: () {
-                              // Add forgot password functionality
-                            },
+                            onPressed: () {},
                             child: Text(
                               'Forgot Password?',
                               style: TextStyle(

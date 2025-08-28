@@ -1,21 +1,17 @@
 import 'package:alpha/controller/auth_controller.dart';
+import 'package:alpha/core/constants/colors.dart';
+import 'package:alpha/core/widgets/custom_button.dart';
+import 'package:alpha/views/home/update_profile.dart';
+import 'package:alpha/views/home/widgets/divider.dart';
+import 'package:alpha/views/home/widgets/profile_item.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class DashboardScreen extends StatefulWidget {
+class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
   @override
-  _DashboardScreenState createState() => _DashboardScreenState();
-}
-
-class _DashboardScreenState extends State<DashboardScreen> {
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
+  Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final authProvider = Provider.of<UserAuthProvider>(
         context,
@@ -23,219 +19,141 @@ class _DashboardScreenState extends State<DashboardScreen> {
       );
       authProvider.fetchUserProfile();
     });
-  }
 
-  void _showUpdateProfileDialog(UserAuthProvider auth) {
-    // Set default values or current user data
-    _nameController.text = auth.user?.name ?? '';
-    _emailController.text = auth.user?.email ?? '';
-
-    // If name is empty (username fallback), provide a more user-friendly default
-    if (_nameController.text.isEmpty || _nameController.text == '9999999999') {
-      _nameController.text = 'Your Name'; // Provide a default placeholder
-    }
-
-    // If email is empty, provide a placeholder
-    if (_emailController.text.isEmpty) {
-      _emailController.text =
-          'your.email@example.com'; // Provide a default placeholder
-    }
-
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Update Profile'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Name*',
-                  hintText: 'Enter your full name',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _emailController,
-                decoration: const InputDecoration(
-                  labelText: 'Email*',
-                  hintText: 'Enter your email address',
-                  border: OutlineInputBorder(),
-                ),
-                keyboardType: TextInputType.emailAddress,
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                '* Required fields',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                // Validate inputs
-                if (_nameController.text.trim().isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Name is required')),
-                  );
-                  return;
-                }
-
-                if (_emailController.text.trim().isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Email is required')),
-                  );
-                  return;
-                }
-
-                // Basic email validation
-                if (!_emailController.text.contains('@')) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Please enter a valid email address'),
-                    ),
-                  );
-                  return;
-                }
-
-                try {
-                  await auth.updateProfile(
-                    _nameController.text.trim(),
-                    _emailController.text.trim(),
-                  );
-                  Navigator.of(context).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Profile updated successfully!'),
-                      backgroundColor: Colors.green,
-                    ),
-                  );
-                } catch (e) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Failed to update profile: $e'),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
-                }
-              },
-              child: const Text('Update'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.secondary,
       appBar: AppBar(
-        title: const Text('Dashboard'),
+        title: Text(
+          'Dashboard',
+          style: TextStyle(
+            color: AppColors.textColor,
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        backgroundColor: AppColors.secondary,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(height: 1, color: AppColors.hintText.withAlpha(2)),
+        ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () async {
-              await Provider.of<UserAuthProvider>(
-                context,
-                listen: false,
-              ).logout();
-            },
+          Container(
+            margin: const EdgeInsets.only(right: 8),
+            child: IconButton(
+              icon: Icon(Icons.logout_outlined, color: AppColors.textColor),
+              onPressed: () async {
+                await Provider.of<UserAuthProvider>(
+                  context,
+                  listen: false,
+                ).logout();
+              },
+              tooltip: 'Logout',
+              style: IconButton.styleFrom(
+                backgroundColor: AppColors.hintText.withAlpha(1),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+            ),
           ),
         ],
       ),
       body: Consumer<UserAuthProvider>(
         builder: (context, auth, child) {
           if (auth.user == null) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final user = auth.user!;
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'User Profile Info',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 16),
-                  Card(
-                    elevation: 4,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(Icons.person, color: Colors.blue),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  'Name: ${user.name.isEmpty ? "Not set" : user.name}',
-                                  style: const TextStyle(fontSize: 18),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              const Icon(Icons.email, color: Colors.blue),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  'Email: ${user.email.isEmpty ? "Not set" : user.email}',
-                                  style: const TextStyle(fontSize: 18),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              const Icon(Icons.phone, color: Colors.blue),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  'Mobile: ${user.mobile}',
-                                  style: const TextStyle(fontSize: 18),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Center(
-                    child: ElevatedButton.icon(
-                      onPressed: () => _showUpdateProfileDialog(auth),
-                      icon: const Icon(Icons.edit),
-                      label: const Text('Update Profile'),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 12,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+            return Center(
+              child: CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  AppColors.buttonColor,
+                ),
+                strokeWidth: 3,
               ),
+            );
+          }
+
+          final user = auth.user!;
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Profile Information',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textColor,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Manage your personal information',
+                  style: TextStyle(fontSize: 14, color: AppColors.hintText),
+                ),
+                const SizedBox(height: 24),
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: AppColors.secondary,
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.hintText.withOpacity(0.1),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                    border: Border.all(
+                      color: AppColors.hintText.withOpacity(0.1),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      children: [
+                        ProfileItem(
+                          icon: Icons.person_outline,
+                          label: 'Full Name',
+                          value: user.name.isEmpty ? "Not set" : user.name,
+                          isEmpty: user.name.isEmpty,
+                        ),
+                        CustomDivider(),
+                        ProfileItem(
+                          icon: Icons.email_outlined,
+                          label: 'Email Address',
+                          value: user.email.isEmpty ? "Not set" : user.email,
+                          isEmpty: user.email.isEmpty,
+                        ),
+                        CustomDivider(),
+                        ProfileItem(
+                          icon: Icons.phone_outlined,
+                          label: 'Mobile Number',
+                          value: user.mobile,
+                          isEmpty: false,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 32),
+                MyCustomButton(
+                  text: 'Update Profile',
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const UpdateProfilePage(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  height: 52,
+                ),
+                const SizedBox(height: 24),
+              ],
             ),
           );
         },

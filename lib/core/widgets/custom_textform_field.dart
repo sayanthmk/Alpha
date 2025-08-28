@@ -56,14 +56,14 @@ class CustomTextFormField extends StatelessWidget {
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: AppColors.hintText.withAlpha(3),
+                color: AppColors.hintText.withOpacity(0.3),
                 width: 1,
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: AppColors.hintText.withAlpha(3),
+                color: AppColors.hintText.withOpacity(0.3),
                 width: 1,
               ),
             ),

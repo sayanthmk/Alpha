@@ -39,7 +39,7 @@ class MyCustomButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),
           ),
-          disabledBackgroundColor: AppColors.hintText.withAlpha(6),
+          disabledBackgroundColor: AppColors.hintText.withOpacity(0.6),
         ),
         child: isLoading
             ? SizedBox(

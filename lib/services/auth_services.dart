@@ -15,7 +15,6 @@ class ApiService {
       headers: {'Content-Type': 'application/json'},
       body: json.encode({'username': username, 'password': password}),
     );
-    print('Login API Response: ${response.body}');
     if (response.statusCode == 200) {
       return json.decode(response.body);
     } else {
@@ -31,7 +30,6 @@ class ApiService {
       headers: {'Content-Type': 'application/json'},
       body: json.encode({'refresh': refreshToken}),
     );
-    print('Refresh Token API Response: ${response.body}');
     if (response.statusCode == 200) {
       return json.decode(response.body);
     } else {
@@ -55,7 +53,6 @@ class ApiService {
       },
       body: json.encode({'refresh': refreshToken}),
     );
-    print('Logout API Response: ${response.body}');
     if (response.statusCode == 200) {
       return json.decode(response.body);
     } else {
@@ -70,9 +67,7 @@ class ApiService {
       uri,
       headers: {'Authorization': 'Bearer $accessToken'},
     );
-    print('User Info API Response: ${response.body}');
     if (response.statusCode == 200) {
-      // The user_info API returns a map directly, not with an 'error' key
       return json.decode(response.body);
     } else {
       throw Exception(
@@ -96,10 +91,8 @@ class ApiService {
       },
       body: json.encode({'name': name, 'email': email}),
     );
-    print('Update Profile API Response: ${response.body}');
     if (response.statusCode == 200) {
       final responseData = json.decode(response.body);
-      // Check if the API returned an error
       if (responseData['error'] == true) {
         throw Exception(responseData['message'] ?? 'Failed to update profile');
       }
