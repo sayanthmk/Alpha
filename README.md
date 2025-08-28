@@ -1,16 +1,38 @@
-# alpha
+# Alpha App
 
-A new Flutter project.
+The **Alpha App** is a Flutter application developed as part of **The Alpha**.  
+This app includes essential user features such as authentication, dashboard access, profile management, and profile editing.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 🚀 Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Login Page** – Secure user login with form validation.
+- **Dashboard** – Main landing page after login with quick access to features.
+- **Edit Profile Page** – Allows users to update personal information.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📸 Screenshots
+
+### 🔑 Login Page
+
+<img src="screenshots\alpha_page1.png" width="200"/>
+
+### 📊 Dashboard Page
+
+<img src="screenshots\alpha_page2.png" width="200"/>
+
+### ✏️ Edit Profile Page
+
+<img src="screenshots\alpha_page3.png" width="200"/>
+
+---
+
+## 🛠️ Tech Stack
+
+- **Flutter** – Frontend framework
+- **Dart** – Programming language
+- **Provider** – State management
+
+---
