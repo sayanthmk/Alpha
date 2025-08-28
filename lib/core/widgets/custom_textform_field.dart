@@ -1,11 +1,14 @@
+import 'package:alpha/controller/textform_provider.dart';
 import 'package:alpha/core/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController controller;
   final String labelText;
   final String? hintText;
   final bool obscureText;
+  final bool isPasswordField;
   final TextInputType? keyboardType;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
@@ -18,6 +21,7 @@ class CustomTextFormField extends StatelessWidget {
     required this.labelText,
     this.hintText,
     this.obscureText = false,
+    this.isPasswordField = false,
     this.keyboardType,
     this.prefixIcon,
     this.suffixIcon,
@@ -39,51 +43,75 @@ class CustomTextFormField extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        TextFormField(
-          controller: controller,
-          obscureText: obscureText,
-          keyboardType: keyboardType,
-          validator: validator,
-          onChanged: onChanged,
-          style: TextStyle(color: AppColors.textColor, fontSize: 16),
-          decoration: InputDecoration(
-            hintText: hintText ?? labelText,
-            hintStyle: TextStyle(color: AppColors.hintText, fontSize: 16),
-            prefixIcon: prefixIcon,
-            suffixIcon: suffixIcon,
-            filled: true,
-            fillColor: AppColors.secondary,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(
-                color: AppColors.hintText.withOpacity(0.3),
-                width: 1,
+        Consumer<CustomTextFormFieldProvider>(
+          builder: (context, provider, child) {
+            bool shouldObscure = isPasswordField
+                ? provider.isObscureText
+                : obscureText;
+
+            Widget? finalSuffixIcon = suffixIcon;
+            if (isPasswordField) {
+              finalSuffixIcon = IconButton(
+                icon: Icon(
+                  provider.isObscureText
+                      ? Icons.visibility
+                      : Icons.visibility_off,
+                  color: AppColors.hintText,
+                ),
+                onPressed: provider.togglePasswordVisibility,
+              );
+            }
+
+            return TextFormField(
+              controller: controller,
+              obscureText: shouldObscure,
+              keyboardType: keyboardType,
+              validator: validator,
+              onChanged: onChanged,
+              style: TextStyle(color: AppColors.textColor, fontSize: 16),
+              decoration: InputDecoration(
+                hintText: hintText ?? labelText,
+                hintStyle: TextStyle(color: AppColors.hintText, fontSize: 16),
+                prefixIcon: prefixIcon,
+                suffixIcon: finalSuffixIcon,
+                filled: true,
+                fillColor: AppColors.secondary,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(
+                    color: AppColors.hintText.withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(
+                    color: AppColors.hintText.withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(
+                    color: AppColors.buttonColor,
+                    width: 2,
+                  ),
+                ),
+                errorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.red, width: 1),
+                ),
+                focusedErrorBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.red, width: 2),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 16,
+                ),
               ),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(
-                color: AppColors.hintText.withOpacity(0.3),
-                width: 1,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: AppColors.buttonColor, width: 2),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.red, width: 1),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.red, width: 2),
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 16,
-            ),
-          ),
+            );
+          },
         ),
       ],
     );

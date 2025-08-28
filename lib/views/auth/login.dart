@@ -16,18 +16,6 @@ class LoginScreen extends StatelessWidget {
       create: (_) => LoginProvider(),
       child: Scaffold(
         backgroundColor: AppColors.secondary,
-        appBar: AppBar(
-          title: Text(
-            'Login',
-            style: TextStyle(
-              color: AppColors.textColor,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          backgroundColor: AppColors.secondary,
-          elevation: 0,
-          iconTheme: IconThemeData(color: AppColors.textColor),
-        ),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24.0),
@@ -80,6 +68,7 @@ class LoginScreen extends StatelessWidget {
                             labelText: 'Password',
                             hintText: 'Enter your password',
                             obscureText: true,
+                            isPasswordField: true,
                             prefixIcon: Icon(
                               Icons.lock_outline,
                               color: AppColors.hintText,

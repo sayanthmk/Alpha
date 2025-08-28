@@ -1,5 +1,6 @@
 import 'package:alpha/controller/auth_controller.dart';
 import 'package:alpha/core/constants/colors.dart';
+import 'package:alpha/core/widgets/custom_alert_dialog.dart';
 import 'package:alpha/core/widgets/custom_button.dart';
 import 'package:alpha/views/home/update_profile.dart';
 import 'package:alpha/views/home/widgets/divider.dart';
@@ -45,10 +46,24 @@ class DashboardScreen extends StatelessWidget {
             child: IconButton(
               icon: Icon(Icons.logout_outlined, color: AppColors.textColor),
               onPressed: () async {
-                await Provider.of<UserAuthProvider>(
-                  context,
-                  listen: false,
-                ).logout();
+                // Show custom alert dialog
+                final bool? shouldLogout = await context.showCustomAlert(
+                  title: 'Logout Confirmation',
+                  content:
+                      'Are you sure you want to logout? You will need to sign in again to access your account.',
+                  confirmText: 'Logout',
+                  cancelText: 'Stay',
+                  icon: Icons.logout_outlined,
+                  iconColor: Colors.red,
+                  isDestructive: true,
+                );
+
+                if (shouldLogout == true) {
+                  await Provider.of<UserAuthProvider>(
+                    context,
+                    listen: false,
+                  ).logout();
+                }
               },
               tooltip: 'Logout',
               style: IconButton.styleFrom(

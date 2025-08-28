@@ -1,4 +1,3 @@
-// Enhanced ProfileUpdateController
 import 'package:alpha/controller/auth_controller.dart';
 import 'package:alpha/core/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +23,7 @@ class ProfileUpdateController extends ChangeNotifier {
     nameController.text = name;
     emailController.text = email;
 
-    if (nameController.text.isEmpty || nameController.text == '9999999999') {
+    if (nameController.text.isEmpty) {
       nameController.text = '';
     }
 
